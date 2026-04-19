@@ -140,13 +140,9 @@ jobs:
 
       - name: Rename APKs
         run: |
-          if [[ "${{ env.BUILD_VARIANT }}" == "aapsclientFullrelease" ]]; then
-            mv app/build/outputs/apk/aapsclient/release/*.apk app-full-release.apk
-            mv wear/build/outputs/apk/aapsclient/release/*.apk wear-full-release.apk
-          else
-            mv app/build/outputs/apk/full/release/*.apk app-full-release.apk
-            mv wear/build/outputs/apk/full/release/*.apk wear-full-release.apk
-          fi
+          # Paths follow Gradle: app/build/outputs/apk/<flavor>/<buildType>/ (see VARIANT_* from Set BUILD_VARIANT)
+          mv "app/build/outputs/apk/$VARIANT_FLAVOR/$VARIANT_TYPE"/*.apk app-full-release.apk
+          mv "wear/build/outputs/apk/$VARIANT_FLAVOR/$VARIANT_TYPE"/*.apk wear-full-release.apk
 
       - name: Upload Artifact - Phone APK
         id: upload-artifact-phone
